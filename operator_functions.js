@@ -3,6 +3,7 @@ console.log("script loaded");
 let num1= ""; 
 let num2 = ""; 
 let operator=""; 
+let result="";
 const screen = document.getElementById("display");
 const enter = document.getElementById("enter");
 const clear = document.getElementById("clear");
@@ -63,8 +64,15 @@ digits.forEach((number) =>{
 
 op.forEach((oper) =>{
     oper.addEventListener("click", () =>{
-        
-        operator = oper.textContent;
+        if(num2 === ""){
+            operator = oper.textContent;
+        }else{
+            let result = operate(Number(num1),operator,Number(num2));
+            screen.textContent = result;
+            num1 = result;
+            num2="";
+            operator = oper.textContent;
+        } 
     })
 })
 
