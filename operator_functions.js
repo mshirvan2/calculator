@@ -48,8 +48,14 @@ digits.forEach((number) =>{
     number.addEventListener("click", () =>{
         //add an if statement to check if an operator has been clicked.
         // if theres no nuimber append if operand than start num2 
-        num1 += number.textContent;
-        screen.textContent= num1;
+        if(operator === ""){
+            num1 += number.textContent;
+            screen.textContent= num1;
+        }else{
+            num2 += number.textContent;
+            screen.textContent= num2;
+        }
+            
     })
 })
 
@@ -58,14 +64,15 @@ digits.forEach((number) =>{
 op.forEach((oper) =>{
     oper.addEventListener("click", () =>{
         
-        num1 += oper.textContent;
+        operator = oper.textContent;
     })
 })
 
 
 
 enter.addEventListener("click", () => {
-    console.log(operate())
+    screen.textContent = operate(Number(num1),operator,Number(num2));
+    
 })
 
 
